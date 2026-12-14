@@ -9,6 +9,7 @@ var MainPage = {
 		basemapMenu.setActiveItem(mapConfig.defaultBasemap); 
 		this.initCoordinateDisplay();
 		this.initScaleSelect(); 
+		jibunSearch.init();
 	},
 
 	initCoordinateDisplay: function() {

@@ -8,7 +8,6 @@
     <!-- OpenLayers (지도 라이브러리) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.4.0/ol.css">
     <script src="https://cdn.jsdelivr.net/npm/ol@10.4.0/dist/ol.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/ol@10.4.0/dist/ol.js"></script>
     <!-- proj4 (좌표계 변환: 바로e맵은 EPSG:5179) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
     
@@ -17,6 +16,7 @@
     <script src="${pageContext.request.contextPath}/js/ui/MapControlPanel.js?v=${v}"></script>
     <script src="${pageContext.request.contextPath}/js/map/MapConfig.js?v=${v}"></script>
     <script src="${pageContext.request.contextPath}/js/map/MapManagement.js?v=${v}"></script>
+    <script src="${pageContext.request.contextPath}/js/search/AttrSearch.js?v=${v}"></script>
     <script src="${pageContext.request.contextPath}/js/main/index.js?v=${v}"></script>
     
     <script>
@@ -29,6 +29,26 @@
     <%@ include file="/WEB-INF/jsp/common/header.jsp" %>
 
     <main class="map-wrap">
+    
+        <!-- 상단 검색 -->
+        <div class="search-box" id="searchBox">
+            <button type="button" class="search-bar" onclick="attrSearch.toggle();">
+                <svg class="search-bar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+                <span class="search-bar-text">지번으로 검색</span>
+                <svg class="search-bar-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+
+            <!-- 상세 검색 패널이 붙을 자리 (ajax로 받아온 JSP 조각) -->
+            <div id="panelContainer"></div>
+        </div>
+    
         <div id="map"></div>
         <div class="map-zoom">
             <button type="button" onclick="mapManagement.zoomIn();" title="확대">+</button>

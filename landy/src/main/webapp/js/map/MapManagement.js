@@ -25,10 +25,13 @@ class MapManagement {
 	createMap(id) {
 		const config = this.config;
 
+		// 축척 → 해상도(1픽셀당 m) 변환 (모니터 96dpi 기준)
+		const resolutions = config.scales.map(scale => scale * 0.0254 / 96);
+
 		this.view = new ol.View({
 			  projection: config.projection
 			, center: config.center
-			, resolutions: config.tileGrid.resolutions
+			, resolutions: resolutions               // ← tileGrid.resolutions 대신
 			, zoom: config.zoom
 		});
 
