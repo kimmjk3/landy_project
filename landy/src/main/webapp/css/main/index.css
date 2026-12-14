@@ -1,0 +1,144 @@
+.hero { padding: 80px 0; text-align: center; }
+.hero h1 { margin: 0 0 8px; font-size: 40px; }
+.hero p { margin: 4px 0; }
+
+/* 지도 영역: 헤더(56px)를 뺀 나머지 화면 전체 */
+.map-wrap {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 56px);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* 확대/축소 버튼 */
+.map-zoom {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.map-zoom button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.map-zoom button + button {
+    border-top: 1px solid var(--line);
+}
+
+.map-zoom button:hover {
+    background: #f3f4f6;
+}
+
+/* 하단 정보 박스 */
+.bottom-info-box {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    display: flex;
+    gap: 16px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.coord {
+    display: flex;
+    gap: 6px;
+}
+
+.coord-value {
+    display: inline-block;
+    min-width: 12ch;        /* 가장 긴 값 "1,952,032.081" 기준 */
+    text-align: right;
+}
+
+#txtScale {
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+/* 배경지도 */
+.map-basemap {
+    position: absolute;
+    top: 112px;              /* 줌 버튼(16 + 40 + 40) 아래 + 여백 */
+    right: 16px;
+    z-index: 10;
+}
+
+.map-tool-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+.map-tool-btn:hover {
+    background: #f3f4f6;
+}
+
+/* 서브메뉴: 버튼 왼쪽에 펼쳐짐 */
+.map-submenu {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: calc(100% + 8px);
+    flex-direction: column;
+    padding: 4px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+.map-submenu.open {
+    display: flex;
+}
+
+.map-submenu button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.map-submenu button:hover {
+    background: #f3f4f6;
+}
+
+.map-submenu button.selected {
+    background: #dcfce7;
+    color: var(--primary);
+    font-weight: 700;
+}
