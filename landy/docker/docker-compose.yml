@@ -1,0 +1,37 @@
+# Landy 개발용 DB/GIS 서버
+# 실행: 이 폴더에서  docker compose up -d
+# 중지: 이 폴더에서  docker compose down   (데이터는 D:\landy-data 에 남음)
+
+services:
+
+  oracle:
+    image: oracle/database:19.3.0-ee      # 직접 빌드한 19c 이미지
+    container_name: landy-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_SID: ORCLCDB                 # DB 인스턴스 이름 (기본값)
+      ORACLE_PDB: LANDYPDB                # 우리가 쓸 PDB 이름
+      ORACLE_PWD: Landy1234               # SYS, SYSTEM, PDBADMIN 비밀번호
+      ORACLE_CHARACTERSET: AL32UTF8       # 한글 저장용 문자셋
+    volumes:
+      - D:/landy-data/oracle19c:/opt/oracle/oradata
+    restart: unless-stopped
+
+  geoserver:
+    image: docker.osgeo.org/geoserver:3.0.2
+    container_name: landy-geoserver
+    ports:
+      - "8081:8080"                        # Landy(Spring)가 8080을 쓰니까 8081로
+    environment:
+      INSTALL_EXTENSIONS: "true"           # 시작할 때 확장 기능 설치
+      STABLE_EXTENSIONS: "oracle"          # Oracle 연결 확장
+      SKIP_DEMO_DATA: "true"               # 예제 데이터 없이 깨끗하게
+      CORS_ENABLED: "true"                 # 다른 주소(Landy 화면)에서 호출 허용
+      JAVA_TOOL_OPTIONS: "-XX:-UseBASE64Intrinsics"   # 보안 취약점(Java4Shell) 대응
+    volumes:
+      - D:/landy-data/geoserver:/opt/geoserver_data
+      - D:/landy-data/geoserver-fonts:/opt/additional_fonts   # 한글 글꼴
+    depends_on:
+      - oracle
+    restart: unless-stopped

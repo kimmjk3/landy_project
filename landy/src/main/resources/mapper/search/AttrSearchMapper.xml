@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.landy.search.mapper.AttrSearchMapper">
+
+    <!-- 필지 목록 (PNU 앞자리로 검색) -->
+        <select id="selectParcelList" parameterType="string" resultType="camelMap">
+        SELECT
+              OGR_FID
+            , SGG_OID
+            , JIBUN
+            , BCHK
+            , PNU
+            , COL_ADM_SECT_CD
+        FROM LANDY.LSMD_CONT_LDREG
+        WHERE 1=1
+        AND PNU LIKE #{pnu}
+        ORDER BY PNU
+    </select>
+
+</mapper>

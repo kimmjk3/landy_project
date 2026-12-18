@@ -6,10 +6,10 @@ var MainPage = {
 	/** 진입점: index.jsp 의 document.ready 에서 호출 */
 	init: function() {
 		window.mapManagement = new MapManagement('map', mapConfig);
+		mapManagement.addWmsLayer('LSMD_CONT_LDREG');
 		basemapMenu.setActiveItem(mapConfig.defaultBasemap); 
 		this.initCoordinateDisplay();
 		this.initScaleSelect(); 
-		jibunSearch.init();
 	},
 
 	initCoordinateDisplay: function() {

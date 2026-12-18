@@ -26,7 +26,17 @@ const mapConfig = {
 		, eMapWhite: { name: '백지도', layer: 'white_map' }
 		, eMapSatellite: { name: '정사영상', layer: 'satellite_map' }
 	}
+	
 	, defaultBasemap: 'eMapBasic'
+	
+	, geoserver: {
+		wmsUrl: 'http://localhost:8081/geoserver/landy/wms'
+	}
+	
+	// WMS 레이어 목록 (키 = 테이블명)
+	, wmsLayers: {
+		LSMD_CONT_LDREG: { name: '연속지적도', layer: 'landy:LSMD_CONT_LDREG' }
+	}
 	
 	// 바로e맵 타일 체계
 	, tileGrid: {

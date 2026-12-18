@@ -38,6 +38,10 @@ dependencies {
 
     // --- Test ---
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    
+    // --- DB ---
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.3.2'
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc11'
 }
 
 tasks.named('test') {

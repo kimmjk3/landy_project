@@ -72,4 +72,16 @@ public class AttrSearchController {
         result.put("list", attrSearchService.getRiList(emdCode));
         return result;
     }
+    
+    /**
+     * 필지 목록 (지번 검색)
+     * 파라미터: emdCode(필수), riCode, isMountain, bonbun, bubun
+     */
+    @GetMapping("/api/parcels")
+    @ResponseBody
+    public Map<String, Object> getParcelList(@RequestParam Map<String, String> params) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", attrSearchService.getParcelList(params));
+        return result;
+    }
 }

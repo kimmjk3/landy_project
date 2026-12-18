@@ -8,6 +8,7 @@ class MapManagement {
 		this.map = null;        // 지도 객체
 		this.view = null;       // 뷰 객체
 		this.baseLayer = null;  // 배경지도 레이어
+		this.wmsLayers = {};      // ← 추가: 추가한 WMS 레이어 보관 (키 → 레이어)
 
 		this.registerProjection();
 		this.createMap(id);
@@ -90,6 +91,33 @@ class MapManagement {
 
 		this.baseLayer.setSource(this.createBaroEMapSource(basemap.layer));
 		this.currentBasemap = key;   // 지금 켜진 배경지도 기억
+	}
+	
+	// WMS 레이어 추가 (key: config.wmsLayers 의 키, 예: 'LSMD_CONT_LDREG')
+	addWmsLayer(key) {
+		const info = this.config.wmsLayers[key];
+
+		if (!info) {
+			console.warn('없는 WMS 레이어:', key);
+			return null;
+		}
+
+		const layer = new ol.layer.Image({
+			source: new ol.source.ImageWMS({
+				  url: this.config.geoserver.wmsUrl
+				, params: {
+					  LAYERS: info.layer
+					, FORMAT: 'image/png'
+					, TRANSPARENT: true
+					, VERSION: '1.1.1'
+				}
+				, ratio: 1
+			})
+		});
+
+		this.map.addLayer(layer);
+		this.wmsLayers[key] = layer;
+		return layer;
 	}
 
 	// 줌 인
